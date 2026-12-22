@@ -23,6 +23,8 @@ services:
         value: "true"
       - key: ALLOW_SYNTHETIC_SEED
         value: "true"
+      - key: PUBLIC_DEMO_LOGIN
+        value: "true"
       - key: WEB_ORIGIN
         value: https://peoplecore-wheat.vercel.app
       - key: DATABASE_URL

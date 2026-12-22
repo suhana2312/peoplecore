@@ -36,3 +36,24 @@ export async function seed(db,password=DEMO_PASSWORD){
   await tx.query("INSERT INTO reviews(tenant_id,id,employee_id,reviewer_id,period,rating,notes) VALUES ('demo','R100','E103','E102','2026-Q3',4,'Consistent collaboration and strong design delivery. Focus on cross-team documentation.') ON CONFLICT DO NOTHING");
  });
 }
+
+// This deliberately public credential is only for an isolated, synthetic
+// employee workspace. Never reuse it for a privileged or real employee account.
+export const PUBLIC_DEMO_EMAIL='demo@example.test';
+export const PUBLIC_DEMO_PASSWORD='PeopleCoreExample!26';
+export async function seedPublicDemo(db){
+ const hash=await bcrypt.hash(PUBLIC_DEMO_PASSWORD,10);
+ const tenant='public-demo',employee='E-PUBLIC-DEMO',user='U-PUBLIC-DEMO';
+ const year=new Date().getUTCFullYear();
+ await db.transaction(async tx=>{
+  await tx.query("INSERT INTO tenants VALUES ($1,'PeopleCore Public Demo') ON CONFLICT DO NOTHING",[tenant]);
+  await tx.query("INSERT INTO departments VALUES ($1,'design','Product & Design') ON CONFLICT DO NOTHING",[tenant]);
+  await tx.query("INSERT INTO shifts VALUES ($1,'day','Day shift','09:00','17:00','Asia/Kolkata') ON CONFLICT DO NOTHING",[tenant]);
+  await tx.query("INSERT INTO employees(tenant_id,id,name,email,title,department_id,shift_id,joined,status) VALUES ($1,$2,'Demo Employee',$3,'Product Designer','design','day','2025-09-01','active') ON CONFLICT DO NOTHING",[tenant,employee,PUBLIC_DEMO_EMAIL]);
+  await tx.query("INSERT INTO users(id,tenant_id,employee_id,email,password_hash,role) VALUES ($1,$2,$3,$4,$5,'employee') ON CONFLICT DO NOTHING",[user,tenant,employee,PUBLIC_DEMO_EMAIL,hash]);
+  for(const [type,n] of [['annual',18],['sick',10],['unpaid',0]])await tx.query("INSERT INTO leave_balances VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING",[tenant,employee,year,type,n]);
+  await tx.query("INSERT INTO documents(tenant_id,id,title,body,visibility) VALUES ($1,'handbook','Employee handbook','Annual leave is requested through PeopleCore. Managers review first, followed by HR. Paid leave excludes weekends and company holidays. This public workspace contains synthetic example data only.','all'),($1,'attendance-guide','Attendance policy','Employees clock in and out once per scheduled work day. Attendance corrections require manager or HR approval.','all') ON CONFLICT DO NOTHING",[tenant]);
+  const future=new Date(Date.now()+86400000*7);while([0,6].includes(future.getUTCDay()))future.setUTCDate(future.getUTCDate()+1);const date=future.toISOString().slice(0,10);
+  await tx.query("INSERT INTO leaves(tenant_id,id,employee_id,type,start_date,end_date,days,reason,status) VALUES ($1,'PUBLIC-L100',$2,'annual',$3,$3,1,'Example leave request','pending') ON CONFLICT DO NOTHING",[tenant,employee,date]);
+ });
+}

@@ -26,7 +26,7 @@ npm run dev:web
 ```
 Open http://localhost:3000. API: http://localhost:4000/api/v1. Swagger: http://localhost:4000/docs. FastAPI: http://localhost:8000/docs (private service key in local dev is local-dev-service-key).
 ## Synthetic credentials
-All seeded accounts use **PeopleCoreDemo!26**. Demo login shortcuts populate these values.
+Local seeded assessment accounts use **PeopleCoreDemo!26** when no custom password is configured. The hosted assessor accounts use a separately configured private password. Local demo login shortcuts populate the local values.
 | Role | Email |
 |---|---|
 | Employee | maya@example.test |
@@ -34,6 +34,8 @@ All seeded accounts use **PeopleCoreDemo!26**. Demo login shortcuts populate the
 | HR officer | priya@example.test |
 | Payroll specialist | sofia@example.test |
 | Administrator | avery@example.test |
+## Public example login
+The hosted example login pre-fills `demo@example.test` / `PeopleCoreExample!26`. This deliberately public employee account is isolated from the assessor tenant; no privileged credential is published. Enable only in a synthetic environment using `PUBLIC_DEMO_LOGIN=true` with synthetic seed enabled on the API, and `NEXT_PUBLIC_PUBLIC_DEMO_LOGIN=true` at web build time. All public demo visitors share the same sample employee records; do not enter real personal data.
 ## Demonstration
 1. Sign in as employee Maya and request leave on weekdays (avoid existing pending request).
 2. Sign out, sign in as manager Daniel and approve, then HR Priya and finalize leave approval. Balance decreases only after HR approval.
