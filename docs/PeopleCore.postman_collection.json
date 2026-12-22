@@ -1,0 +1,844 @@
+{
+  "info": {
+    "name": "PeopleCore assessment APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000/api/v1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "GET /metrics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/metrics"
+      }
+    },
+    {
+      "name": "GET /calendar/leave",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/calendar/leave"
+      }
+    },
+    {
+      "name": "GET /jobs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/jobs"
+      }
+    },
+    {
+      "name": "GET /attendance",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/attendance"
+      }
+    },
+    {
+      "name": "POST /attendance/clock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/attendance/clock",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"in\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /corrections",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/corrections"
+      }
+    },
+    {
+      "name": "POST /corrections",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/corrections",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"attendanceId\": \"replace-id\",\n  \"checkIn\": \"2026-12-22T03:30:00Z\",\n  \"checkOut\": \"2026-12-22T11:30:00Z\",\n  \"reason\": \"Clock issue\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /corrections/{id}/decision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/corrections/{id}/decision",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"approve\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /holidays",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/holidays"
+      }
+    },
+    {
+      "name": "POST /holidays",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/holidays",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"day\": \"2026-12-25\",\n  \"name\": \"Holiday\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /leave-balances",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/leave-balances"
+      }
+    },
+    {
+      "name": "GET /leaves",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/leaves"
+      }
+    },
+    {
+      "name": "POST /leaves",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/leaves",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"annual\",\n  \"startDate\": \"2026-12-24\",\n  \"endDate\": \"2026-12-24\",\n  \"reason\": \"Personal\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /leaves/{id}/decision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/leaves/{id}/decision",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"approve\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /leaves/{id}/cancel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/leaves/{id}/cancel",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /ai/tools",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ai/tools"
+      }
+    },
+    {
+      "name": "POST /ai/ask",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ai/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How do I request leave?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /ai/feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ai/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correlationId\": \"replace-id\",\n  \"helpful\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /ai/tool/{name}",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ai/tool/{name}",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /ai/agents",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ai/agents"
+      }
+    },
+    {
+      "name": "POST /ai/agents",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ai/agents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": \"E106\",\n  \"idempotencyKey\": \"e96e7fbe-d656-49cc-a8da-f2c95d0f6055\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /ai/agents/{id}/decision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/ai/agents/{id}/decision",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"approve\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "GET /employees",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/employees"
+      }
+    },
+    {
+      "name": "POST /employees",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/employees",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Synthetic Person\",\n  \"email\": \"new@example.test\",\n  \"title\": \"Analyst\",\n  \"departmentId\": \"finance\",\n  \"managerId\": \"E105\",\n  \"shiftId\": \"day\",\n  \"joined\": \"2026-12-22\",\n  \"password\": \"replace-this-password\",\n  \"role\": \"employee\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /employees/{id}/role",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/employees/{id}/role",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"employee\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /employees/{id}/status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/employees/{id}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /departments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/departments"
+      }
+    },
+    {
+      "name": "POST /departments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/departments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New department\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /shifts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shifts"
+      }
+    },
+    {
+      "name": "POST /shifts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shifts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Day\",\n  \"start\": \"09:00\",\n  \"end\": \"17:00\",\n  \"timezone\": \"Asia/Kolkata\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /employees/{id}/shift",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/employees/{id}/shift",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shiftId\": \"day\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /onboarding",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/onboarding"
+      }
+    },
+    {
+      "name": "PATCH /onboarding/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/onboarding/{id}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"done\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /reviews",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/reviews"
+      }
+    },
+    {
+      "name": "POST /reviews",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/reviews",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": \"E103\",\n  \"period\": \"2026-Q4\",\n  \"rating\": 4,\n  \"notes\": \"Good delivery\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /documents",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/documents"
+      }
+    },
+    {
+      "name": "GET /documents/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/documents/{id}"
+      }
+    },
+    {
+      "name": "POST /documents",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/documents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Policy\",\n  \"body\": \"Synthetic policy\",\n  \"visibility\": \"all\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /documents/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/documents/{id}"
+      }
+    },
+    {
+      "name": "GET /audit",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/audit"
+      }
+    },
+    {
+      "name": "GET /salary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/salary"
+      }
+    },
+    {
+      "name": "PUT /salary/{id}",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/salary/{id}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base\": 50000,\n  \"allowance\": 5000,\n  \"deduction\": 1000,\n  \"overtimeRate\": 300\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /payroll",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payroll"
+      }
+    },
+    {
+      "name": "POST /payroll",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payroll",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"period\": \"2026-10\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /payroll/{id}/finalize",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payroll/{id}/finalize",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /payslips",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payslips"
+      }
+    },
+    {
+      "name": "GET /payslips/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payslips/{id}"
+      }
+    },
+    {
+      "name": "GET /payroll/{id}/export",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payroll/{id}/export"
+      }
+    },
+    {
+      "name": "GET /analytics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/analytics"
+      }
+    },
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"maya@example.test\",\n  \"password\": \"PeopleCoreDemo!26\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('accessToken', pm.response.json().data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /auth/refresh",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/refresh",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    }
+  ]
+}

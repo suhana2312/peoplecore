@@ -1,0 +1,13 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/scratch/76dbeb12d7cd/PeopleCore/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:23:42
+   Duration  2.52s (environment 54%, import 17%, transform 16%, tests 12%)

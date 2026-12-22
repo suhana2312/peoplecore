@@ -1,0 +1,5 @@
+# Replace with assigned GitHub usernames or team once repository is created.
+# Payroll rules, migrations, and AI configuration must require peer review.
+# /services/workforce/ @organization/payroll-reviewers
+# /db/migrations/ @organization/database-reviewers
+# /apps/api/src/ai.mjs @organization/ai-security-reviewers

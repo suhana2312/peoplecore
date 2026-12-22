@@ -1,0 +1,55 @@
+name: PeopleCore quality gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: peoplecore
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: peoplecore_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U peoplecore -d peoplecore_test"
+          --health-interval 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: pip install -r services/workforce/requirements.txt
+      - run: npm test
+        env:
+          DATABASE_URL: postgresql://peoplecore:ci-only-password@localhost:5432/peoplecore_test
+      - run: cd services/workforce && python -m pytest -q
+      - run: python services/workforce/eval/run.py
+      - run: npm run test -w @peoplecore/web
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/e2e-local.sh
+      - run: npm audit --audit-level=high
+      - run: cp .env.example .env && docker compose config --quiet && docker compose build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          path: |
+            apps/web/test-results
+            docs/evidence
+  deployment_approval:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Approval gate reached; configure a secured deployment target and deployment credentials before enabling release."

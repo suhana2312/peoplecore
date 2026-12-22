@@ -1,0 +1,3 @@
+10000 deterministic synthetic payroll calculations: 41.63 ms total (0.0042 ms per calculation).
+Example result: {"gross":"57280.00","deductions":"7090.91","net":"50189.09","overtime":"1280.00","unpaid":"5090.91","rule_version":"v1"}
+In-process computation only; excludes HTTP, database, queue and network overhead.

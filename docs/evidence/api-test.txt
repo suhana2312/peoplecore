@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> peoplecore@0.1.0 test
+> npm run test -w @peoplecore/api
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/scratch/76dbeb12d7cd/PeopleCore/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  17:23:42
+   Duration  4.36s (tests 77%, import 12%, transform 11%)
