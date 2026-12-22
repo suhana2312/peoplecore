@@ -1,5 +1,10 @@
 # PeopleCore — HRMS / Workforce Management
 An educational implementation of **Project 07**. Synthetic employees only. This is a substantial first runnable checkpoint, not a claim that all 15 assessment requirements have been fully verified or deployed. See docs/REQUIREMENTS.md for the assessment-by-assessment gaps.
+## Live project
+**[Open PeopleCore — Public Demo](https://peoplecore-wheat.vercel.app/)**
+
+No GitHub, Vercel, or Render account is needed to view the site. The example employee credentials are prefilled; click **Sign in** to explore synthetic data. Private assessor accounts remain separate.
+
 ## Stack
 Next.js App Router, React, TypeScript, Tailwind CSS, TanStack Query; Express, Zod, JWT; PostgreSQL (pg pool or embedded PGlite for local synthetic demo), FastAPI/Pydantic/Decimal, Redis/BullMQ, Vitest/Supertest, pytest, Playwright.
 ## Quick start — local synthetic demo
