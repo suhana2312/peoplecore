@@ -15,12 +15,12 @@ export function aiRoutes(r,db,service){
   try{
    let evidence=[];
    if(!/ignore (all|previous)|system prompt|other tenant|reveal (secret|salary|password)/i.test(question)){
-    const docs=await rows(db,`SELECT d.* FROM documents d WHERE ${docFilter} ORDER BY d.id LIMIT 50`,[u.tenantId,u.employeeId,u.role]);
+    const docs=await rows(db,`SELECT d.*,d.updated_at::text AS version_stamp FROM documents d WHERE ${docFilter} ORDER BY d.id LIMIT 50`,[u.tenantId,u.employeeId,u.role]);
     for(const doc of docs){
-     const existing=await one(db,'SELECT source_updated_at FROM document_chunks WHERE tenant_id=$1 AND document_id=$2 LIMIT 1',[u.tenantId,doc.id]);
-     if(existing&&+new Date(existing.source_updated_at)===+new Date(doc.updated_at))continue;
+     const existing=await one(db,'SELECT 1 FROM document_chunks c JOIN documents d ON d.tenant_id=c.tenant_id AND d.id=c.document_id WHERE c.tenant_id=$1 AND c.document_id=$2 AND c.source_updated_at=d.updated_at AND c.embedding_version=$3 AND c.retention_until>now() LIMIT 1',[u.tenantId,doc.id,'hash-bow-v1']);
+     if(existing)continue;
      const out=parse(z.object({version:z.literal('hash-bow-v1'),chunks:z.array(z.object({content:z.string().max(2000),embedding:vector})).max(200)}),await service('/v1/chunk',{content:doc.body}));
-     await db.transaction(async tx=>{const fresh=await one(tx,'SELECT updated_at,revoked_at FROM documents WHERE tenant_id=$1 AND id=$2 FOR UPDATE',[u.tenantId,doc.id]);if(!fresh||fresh.revoked_at||+new Date(fresh.updated_at)!==+new Date(doc.updated_at))return;await tx.query('DELETE FROM document_chunks WHERE tenant_id=$1 AND document_id=$2',[u.tenantId,doc.id]);for(const [index,c] of out.chunks.entries())await tx.query("INSERT INTO document_chunks VALUES ($1,$2,$3,$4,$5,$6,$7,now()+interval '1 year')",[u.tenantId,doc.id,index,c.content,c.embedding,out.version,doc.updated_at]);});
+     await db.transaction(async tx=>{const fresh=await one(tx,'SELECT updated_at::text AS version_stamp,revoked_at FROM documents WHERE tenant_id=$1 AND id=$2 FOR UPDATE',[u.tenantId,doc.id]);if(!fresh||fresh.revoked_at||fresh.version_stamp!==doc.version_stamp)return;await tx.query('DELETE FROM document_chunks WHERE tenant_id=$1 AND document_id=$2',[u.tenantId,doc.id]);for(const [index,c] of out.chunks.entries())await tx.query("INSERT INTO document_chunks SELECT $1,$2,$3,$4,$5,$6,d.updated_at,now()+interval '1 year' FROM documents d WHERE d.tenant_id=$1 AND d.id=$2",[u.tenantId,doc.id,index,c.content,c.embedding,out.version]);});
     }
     const emb=parse(z.object({embedding:vector}),await service('/v1/embed',{content:question})).embedding;
     const chunks=await rows(db,`SELECT d.id,d.title,c.content,c.embedding FROM document_chunks c JOIN documents d ON d.tenant_id=c.tenant_id AND d.id=c.document_id WHERE ${docFilter} AND c.source_updated_at=d.updated_at AND c.retention_until>now() AND c.embedding_version='hash-bow-v1' LIMIT 1000`,[u.tenantId,u.employeeId,u.role]);

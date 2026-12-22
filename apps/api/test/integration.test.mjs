@@ -46,6 +46,17 @@ describe('Payroll capstone',()=>{
 });
 describe('AI and bounded actions',()=>{
  it('returns evidence without other tenant documents',async()=>{const r=await api('post','/ai/ask','maya',{question:'Annual leave policy'});expect(r.status).toBe(200);expect(r.body.data.references.length).toBeGreaterThan(0);expect(r.body.data.references.some(e=>e.id==='private')).toBe(false)});
+ it('keeps full PostgreSQL timestamp precision and repairs stale document chunks',async()=>{
+  await db.query("UPDATE documents SET updated_at='2026-11-01T12:34:56.123456Z' WHERE tenant_id='demo' AND id='handbook'");
+  const rebuilt=await api('post','/ai/ask','maya',{question:'Annual leave policy'});
+  expect(rebuilt.status).toBe(200);expect(rebuilt.body.data.references.length).toBeGreaterThan(0);
+  const fresh=await rows(db,"SELECT c.source_updated_at=d.updated_at AS exact FROM document_chunks c JOIN documents d ON d.tenant_id=c.tenant_id AND d.id=c.document_id WHERE c.tenant_id='demo' AND c.document_id='handbook'");
+  expect(fresh.length).toBeGreaterThan(0);expect(fresh.every(x=>x.exact)).toBe(true);
+  await db.query("UPDATE document_chunks SET source_updated_at='2026-11-01T12:34:56.123Z' WHERE tenant_id='demo' AND document_id='handbook'");
+  expect((await api('post','/ai/ask','maya',{question:'Annual leave policy'})).status).toBe(200);
+  const corrected=await rows(db,"SELECT c.source_updated_at=d.updated_at AS exact FROM document_chunks c JOIN documents d ON d.tenant_id=c.tenant_id AND d.id=c.document_id WHERE c.tenant_id='demo' AND c.document_id='handbook'");
+  expect(corrected.length).toBeGreaterThan(0);expect(corrected.every(x=>x.exact)).toBe(true);
+ });
  it('unapproved tool fails and tools scope is self',async()=>{expect((await api('post','/ai/tool/arbitrary_sql','maya',{})).status).toBe(404);expect((await api('post','/ai/tool/lookup_leave_balance','maya',{employeeId:'E105'})).status).toBe(400)});
  it('agent waits, requires authorization, and approval is idempotent',async()=>{const key='0eeacaaf-3157-4fe2-b8d0-9698de8271c3';expect((await api('post','/ai/agents','maya',{employeeId:'E106',idempotencyKey:key})).status).toBe(403);const r=await api('post','/ai/agents','daniel',{employeeId:'E106',idempotencyKey:key});expect(r.body.data.state).toBe('awaiting_approval');expect((await rows(db,'SELECT id FROM outbox WHERE id=$1',[key])).length).toBe(0);expect((await api('post','/ai/agents/'+key+'/decision','daniel',{approve:true})).body.data.state).toBe('completed');expect((await api('post','/ai/agents/'+key+'/decision','daniel',{approve:true})).body.data.reused).toBe(true);expect((await rows(db,'SELECT id FROM outbox WHERE id=$1',[key])).length).toBe(1)});
 });
