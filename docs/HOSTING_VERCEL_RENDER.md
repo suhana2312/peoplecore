@@ -2,6 +2,10 @@
 
 The local project is a Next.js + Express + FastAPI + PostgreSQL + Redis application. Do not publish a static dashboard in place of the actual server-backed application.
 
+## External PostgreSQL (Neon) option
+
+Use `render.neon.yaml` in place of `render.yaml` when the Render workspace already has a free PostgreSQL instance. Create a separate Neon project in Singapore, using the Free plan. During Blueprint setup enter the direct Neon PostgreSQL connection string, with TLS enabled, as the API service's `DATABASE_URL`. Never store or commit the value. The external blueprint provisions only the two free web services and the free Key Value queue. The existing Render PostgreSQL database is not used or changed.
+
 ## Deployment order
 
 1. Create a **new** private GitHub repository or use a separate branch/new repo by agreement. Push the PeopleCore source, not the zip, dependencies or any .env file.

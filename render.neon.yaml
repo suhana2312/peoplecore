@@ -1,0 +1,69 @@
+# Free assessment/demo blueprint using external Neon PostgreSQL; synthetic data only.
+# Supply DATABASE_URL securely at Blueprint creation. No database secret belongs in git.
+services:
+  - type: web
+    name: peoplecore-assessment-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    dockerCommand: node apps/api/src/render-demo.mjs
+    healthCheckPath: /ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_PASSWORD
+        generateValue: true
+      - key: DEMO_SEED
+        value: "true"
+      - key: ALLOW_SYNTHETIC_SEED
+        value: "true"
+      - key: WEB_ORIGIN
+        value: https://peoplecore-wheat.vercel.app
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          name: peoplecore-assessment-queue
+          type: keyvalue
+          property: connectionString
+      - key: WORKFORCE_URL
+        fromService:
+          name: peoplecore-assessment-workforce
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: SERVICE_KEY
+        fromService:
+          name: peoplecore-assessment-workforce
+          type: web
+          envVarKey: SERVICE_KEY
+      - key: AI_ENABLED
+        value: "true"
+  - type: web
+    name: peoplecore-assessment-workforce
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./services/workforce/Dockerfile
+    dockerContext: ./services/workforce
+    healthCheckPath: /ready
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: SERVICE_KEY
+        generateValue: true
+      - key: AI_PROVIDER
+        value: fixture
+      - key: PUBLIC_DOCS
+        value: "false"
+  - type: keyvalue
+    name: peoplecore-assessment-queue
+    plan: free
+    region: singapore
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
